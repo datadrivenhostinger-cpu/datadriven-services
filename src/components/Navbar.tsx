@@ -145,12 +145,9 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="group relative hidden lg:block">
-            <a href={S + 'contact/#contact-form'} className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
+          <a href={S + 'contact/#contact-form'} className="hidden lg:flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
               Contact Us
             </a>
-            <Panel groups={CONTACT} align="right" />
-          </div>
           <button
             className="flex h-11 w-11 items-center justify-center rounded-full bg-stone lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
@@ -169,7 +166,7 @@ export default function Navbar() {
       {open && (
         <div onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)} className="max-h-[calc(100dvh-68px)] overflow-y-auto bg-paper lg:hidden">
           <Container className="py-3">
-            {[...NAV, { label: 'Contact Us', href: S + 'contact/', groups: CONTACT }].map((it) => (
+            {[...NAV].map((it) => (
               <div key={it.label}>
                 <button
                   className="flex min-h-14 w-full items-center justify-between font-sans text-[16px] font-bold"
@@ -197,6 +194,9 @@ export default function Navbar() {
                 )}
               </div>
             ))}
+            <a href={S + 'contact/#contact-form'} className="flex min-h-14 items-center font-sans text-[16px] font-bold text-ink">
+              Contact Us
+            </a>
           </Container>
         </div>
       )}
