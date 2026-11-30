@@ -12,10 +12,9 @@ import { ROUTES, type Kind } from './content/routes'
 import { resolve } from './content/site'
 import * as T from './components/templates'
 import { CmsBlogListPage, CmsBlogPostPage } from './components/CmsBlog'
-import { SitemapPage } from './components/SitemapPage'
 import { getSeo } from './content/seo'
 
-const NO_CTA = new Set(['/contact', '/book-a-meeting', '/write-for-us', '/sitemap'])
+const NO_CTA = new Set(['/contact', '/book-a-meeting', '/write-for-us'])
 
 function Root() {
   const navigate = useNavigate()
@@ -94,8 +93,8 @@ export const router = createBrowserRouter([
       })),
       // CMS blog post detail route
       { path: 'blog/:slug', Component: CmsBlogPostPage },
-      // Visual sitemap page
-      { path: 'sitemap', Component: SitemapPage },
+      // Visual sitemap page — removed, redirect to home
+      { path: 'sitemap', element: <Navigate to="/" replace /> },
       { path: 'terms-and-conditions', element: <Navigate to="/privacy-policy" replace /> },
       { path: 'support', element: <Navigate to="/contact" replace /> },
       { path: 'portfolio-copy', element: <Navigate to="/portfolio/websites" replace /> },

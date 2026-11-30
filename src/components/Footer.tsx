@@ -12,7 +12,7 @@ const SOCIAL = [
 ]
 
 const QUICK = [['About Us', '/about-us'], ['Digital Marketing', '/digital-marketing'], ['Data', '/data-services'], ['Blog', '/blog'], ['Contact', '/contact']]
-const USEFUL = [['Privacy Policy', '/privacy-policy'], ['Terms and Conditions', '/terms-and-conditions'], ['Support', '/support'], ['FAQ', '/faq'], ['Sitemap', '/sitemap']]
+const USEFUL = [['Privacy Policy', '/privacy-policy'], ['Terms and Conditions', '/terms-and-conditions'], ['Support', '/support'], ['FAQ', '/faq']]
 
 export default function Footer() {
   return (
