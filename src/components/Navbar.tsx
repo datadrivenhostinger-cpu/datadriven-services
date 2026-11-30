@@ -76,7 +76,7 @@ const NAV: Item[] = [
 ]
 
 const CONTACT: Group[] = [
-  { label: 'Submit the form', href: S + 'contact/' },
+  { label: 'Submit the form', href: S + 'contact/#contact-form' },
   { label: 'Call Us', href: 'tel:+919500087415' },
   { label: 'BOOK A MEETING', href: '/book-a-meeting' },
 ]
@@ -146,8 +146,8 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <div className="group relative hidden lg:block">
-            <a href={S + 'contact/'} className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
-              Contact Us <Chevron />
+            <a href={S + 'contact/#contact-form'} className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
+              Contact Us
             </a>
             <Panel groups={CONTACT} align="right" />
           </div>

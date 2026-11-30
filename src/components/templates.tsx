@@ -645,11 +645,11 @@ export function ContactPage() {
     <>
       <PageHero path={r.path} eyebrow="Contact Us" title={p.title} lead={p.lead} />
       <Sect tone="bg-white" className="!pt-6">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div id="contact-form" className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-7">
             <div className="pastel-band rounded-[2rem] p-7 text-ink shadow-card sm:p-12">
               <h2 className="mb-8 font-display text-[clamp(1.33rem,3vw,1.92rem)] font-bold tracking-[-0.03em]">Lead Generation <span className="text-ember">Made Easy!</span></h2>
-              <ContactForm />
+              <ContactForm light />
             </div>
           </div>
           <div className="lg:col-span-5">

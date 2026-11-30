@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react'
 
 export const SITE = '/'
 
@@ -63,6 +63,7 @@ type BtnProps = {
   variant?: 'primary' | 'dark' | 'outline' | 'outline-light'
   className?: string
   type?: 'button' | 'submit'
+  disabled?: boolean
 }
 const V = {
   primary: 'bg-navy text-white hover:bg-ember-deep hover:text-white',
@@ -70,8 +71,8 @@ const V = {
   outline: 'border border-ink/15 bg-white text-ink hover:border-ember hover:text-ember-deep',
   'outline-light': 'border border-ink/15 bg-white text-ink hover:border-ember hover:text-ember-deep',
 }
-export function Button({ children, href, variant = 'primary', className = '', type = 'button' }: BtnProps) {
-  const cls = `group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-7 text-[15px] font-bold shadow-[0_8px_20px_-10px_rgb(19_18_16/0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 ${V[variant]} ${className}`
+export function Button({ children, href, variant = 'primary', className = '', type = 'button', disabled = false }: BtnProps) {
+  const cls = `group/btn inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-7 text-[15px] font-bold shadow-[0_8px_20px_-10px_rgb(19_18_16/0.35)] transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0 ${V[variant]} ${className}`
   const inner = (
     <>
       {children}
@@ -81,7 +82,7 @@ export function Button({ children, href, variant = 'primary', className = '', ty
   return href ? (
     <a href={href} className={cls}>{inner}</a>
   ) : (
-    <button type={type} className={cls}>{inner}</button>
+    <button type={type} disabled={disabled} className={cls}>{inner}</button>
   )
 }
 
@@ -116,37 +117,73 @@ export const QuoteMark = ({ className = '' }: { className?: string }) => (
   </svg>
 )
 
+const fieldLight =
+  'w-full rounded-2xl border border-ink/15 bg-white px-5 py-4 text-[16px] text-ink outline-none transition placeholder:text-ink/45 focus:border-ember focus:bg-white focus:ring-2 focus:ring-ember/20'
 const fieldDark =
   'w-full rounded-2xl border-0 bg-paper/10 px-5 py-4 text-[16px] text-paper outline-none transition placeholder:text-paper/55 focus:bg-paper/15 focus:ring-2 focus:ring-ember'
-const fieldLight =
-  'w-full rounded-2xl border-0 bg-stone px-5 py-4 text-[16px] text-ink outline-none transition placeholder:text-ink/50 focus:bg-white focus:ring-2 focus:ring-ember'
 
 export function ContactForm({ light = false }: { light?: boolean }) {
   const field = light ? fieldLight : fieldDark
+  const labelCls = light ? 'block mb-1.5 text-[13px] font-semibold text-ink/70' : 'sr-only'
   const uid = useId()
   const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setError('')
+    setLoading(true)
+    const fd = new FormData(e.currentTarget)
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fd.get('name'),
+          email: fd.get('email'),
+          phone: fd.get('tel'),
+          message: fd.get('message'),
+        }),
+      })
+      if (!res.ok) throw new Error((await res.json()).error || 'Failed')
+      setSent(true)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  if (sent) {
+    return (
+      <div className={`rounded-2xl p-8 text-center ${light ? 'bg-stone text-ink' : 'bg-paper/10 text-paper'}`}>
+        <div className="mb-3 text-3xl">✅</div>
+        <p className="font-display text-[1.2rem] font-semibold">Message sent!</p>
+        <p className={`mt-2 text-[14px] ${light ? 'text-ink/65' : 'text-paper/65'}`}>We will get back to you within 24 hours.</p>
+      </div>
+    )
+  }
+
   return (
-    <form
-      onSubmit={(e) => {
-        e.preventDefault()
-        setSent(true)
-      }}
-      className="grid gap-3"
-    >
-      {[
-        ['Name', 'text', 'name'],
-        ['Email', 'email', 'email'],
-        ['Phone Number', 'tel', 'tel'],
-      ].map(([l, t, a]) => (
+    <form onSubmit={handleSubmit} className="grid gap-4">
+      {([
+        ['Name', 'text', 'name', 'name'],
+        ['Email Address', 'email', 'email', 'email'],
+        ['Phone Number', 'tel', 'tel', 'tel'],
+      ] as [string, string, string, string][]).map(([l, t, a, n]) => (
         <div key={l}>
-          <label className="sr-only" htmlFor={`${uid}-${a}`}>{l}</label>
-          <input id={`${uid}-${a}`} type={t} autoComplete={a} required placeholder={l} className={field} />
+          <label className={labelCls} htmlFor={`${uid}-${a}`}>{l}</label>
+          <input id={`${uid}-${a}`} name={n} type={t} autoComplete={a} required placeholder={l} className={field} />
         </div>
       ))}
-      <label className="sr-only" htmlFor={`${uid}-msg`}>Message</label>
-      <textarea id={`${uid}-msg`} required rows={3} placeholder="Message" className={`${field} resize-none`} />
-      <div className="mt-6">
-        <Button type="submit">{sent ? 'Sent' : 'Send'}</Button>
+      <div>
+        <label className={labelCls} htmlFor={`${uid}-msg`}>Message</label>
+        <textarea id={`${uid}-msg`} name="message" required rows={4} placeholder="How can we help you?" className={`${field} resize-none`} />
+      </div>
+      {error && <p className="rounded-xl bg-red-50 px-4 py-3 text-[13.5px] text-red-600">{error}</p>}
+      <div className="mt-2">
+        <Button type="submit" disabled={loading}>{loading ? 'Sending…' : 'Send Message'}</Button>
       </div>
     </form>
   )
