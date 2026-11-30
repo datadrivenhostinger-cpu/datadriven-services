@@ -10,6 +10,7 @@ import sivasakthi from '../assets/sivasakthi.jpg'
 import { getSeo } from '../content/seo'
 import { HERO_IMAGES } from '../content/heroImages'
 import DigitalMarketingAnim from './DigitalMarketingAnim'
+import ServiceHeroAnim from './ServiceHeroAnim'
 
 function useRoute(): Route {
   const { pathname } = useLocation()
@@ -47,10 +48,10 @@ export function ServicePage() {
         eyebrow={p.eyebrow}
         title={p.title}
         lead={p.lead}
-        image={r.path === '/digital-marketing' ? undefined : (HERO_IMAGES[r.path] || fallbackImg(n))}
+        image={undefined}
         imageAlt={p.imageAlt || p.title}
         shape={shapeFor(n)}
-        visual={r.path === '/digital-marketing' ? <DigitalMarketingAnim /> : undefined}
+        visual={r.path === '/digital-marketing' ? <DigitalMarketingAnim /> : <ServiceHeroAnim path={r.path} />}
       >
         {heroActions}
       </PageHero>
