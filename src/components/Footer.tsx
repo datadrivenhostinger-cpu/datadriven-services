@@ -5,10 +5,10 @@ const head = 'mb-4 font-mono text-[15px] font-bold text-ink'
 const link = 'inline-block py-1.5 text-[15px] text-ink/75 transition-colors hover:text-ember-deep'
 
 const SOCIAL = [
-  { n: 'Facebook', d: 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8Z' },
-  { n: 'LinkedIn', d: 'M5 9h4v11H5V9Zm2-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 5h4v1.5c.6-1 2-1.8 3.8-1.8 3.400 0 4.200 2.200 4.200 5.300V20h-4v-5.200c0-1.300-.2-2.500-1.800-2.500S15 13.500 15 14.800V20h-4V9Z' },
-  { n: 'Instagram', d: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z' },
-  { n: 'YouTube', d: 'M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8Zm7 1.5v5l4.500-2.500L10 9.500Z' },
+  { n: 'Facebook', href: 'https://www.facebook.com/datadrivenservices', d: 'M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8Z' },
+  { n: 'LinkedIn', href: 'https://www.linkedin.com/company/datadriven-services/', d: 'M5 9h4v11H5V9Zm2-5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm4 5h4v1.5c.6-1 2-1.8 3.8-1.8 3.400 0 4.200 2.200 4.200 5.300V20h-4v-5.200c0-1.300-.2-2.500-1.800-2.500S15 13.500 15 14.800V20h-4V9Z' },
+  { n: 'Instagram', href: 'https://www.instagram.com/datadriven_services/', d: 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm5 6a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z' },
+  { n: 'YouTube', href: 'https://www.youtube.com/channel/UC65v85P60eg5Ogq2neR_DUA', d: 'M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8Zm7 1.5v5l4.500-2.500L10 9.500Z' },
 ]
 
 const QUICK = [['About Us', '/about-us'], ['Digital Marketing', '/digital-marketing'], ['Data', '/data-services'], ['Blog', '/blog'], ['Contact', '/contact']]
@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
             <div className="mt-5 flex gap-2">
               {SOCIAL.map((s) => (
-                <a key={s.n} href="#" aria-label={s.n} className="flex h-10 w-10 items-center justify-center rounded-lg bg-stone text-ink transition hover:bg-ember hover:text-white">
+                <a key={s.n} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.n} className="flex h-10 w-10 items-center justify-center rounded-lg bg-stone text-ink transition hover:bg-ember hover:text-white">
                   <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill={s.n === 'Instagram' ? 'none' : 'currentColor'} stroke={s.n === 'Instagram' ? 'currentColor' : 'none'} strokeWidth="1.8" aria-hidden>
                     <path d={s.d} />
                     {s.n === 'Instagram' && <circle cx="17.5" cy="6.5" r=".6" fill="currentColor" />}

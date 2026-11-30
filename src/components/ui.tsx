@@ -130,6 +130,14 @@ export function ContactForm({ light = false }: { light?: boolean }) {
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
+  const [services, setServices] = useState<string[]>([])
+
+  const SERVICE_OPTIONS = ['SMM', 'SEO', 'Web Development', 'Ads', 'Email Marketing', 'Others']
+
+  function toggleService(s: string) {
+    setServices((prev) => prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s])
+  }
+
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     setError('')
@@ -144,6 +152,7 @@ export function ContactForm({ light = false }: { light?: boolean }) {
           email: fd.get('email'),
           phone: fd.get('tel'),
           message: fd.get('message'),
+          services: services.length ? services.join(', ') : 'Not specified',
         }),
       })
       if (!res.ok) throw new Error((await res.json()).error || 'Failed')
@@ -177,6 +186,23 @@ export function ContactForm({ light = false }: { light?: boolean }) {
           <input id={`${uid}-${a}`} name={n} type={t} autoComplete={a} required placeholder={l} className={field} />
         </div>
       ))}
+      <div>
+        <p className={`mb-2 block text-[13px] font-semibold ${light ? 'text-ink/70' : 'text-paper/70'}`}>Choose Service</p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {SERVICE_OPTIONS.map((s) => {
+            const checked = services.includes(s)
+            return (
+              <label key={s} className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[14px] font-medium transition select-none ${checked ? 'bg-ember text-white' : light ? 'bg-white border border-ink/15 text-ink hover:border-ember' : 'bg-paper/10 text-paper hover:bg-paper/20'}`}>
+                <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggleService(s)} />
+                <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${checked ? 'border-white bg-white' : light ? 'border-ink/30' : 'border-paper/40'}`}>
+                  {checked && <svg viewBox="0 0 12 12" className="h-2.5 w-2.5" fill="none" stroke={light ? '#0141e1' : '#fff'} strokeWidth="2.2" strokeLinecap="round"><path d="m2 6 3 3 5-5" /></svg>}
+                </span>
+                {s}
+              </label>
+            )
+          })}
+        </div>
+      </div>
       <div>
         <label className={labelCls} htmlFor={`${uid}-msg`}>Message</label>
         <textarea id={`${uid}-msg`} name="message" required rows={4} placeholder="How can we help you?" className={`${field} resize-none`} />
