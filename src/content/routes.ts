@@ -1,4 +1,4 @@
-export type Kind =
+﻿export type Kind =
   | 'overview' | 'service' | 'about' | 'team' | 'contact' | 'book' | 'cases' | 'case' | 'blog' | 'post'
   | 'portfolio' | 'sites' | 'simple' | 'other' | 'faq'
 
@@ -20,15 +20,15 @@ export const ROUTES: Route[] = [
   { path: '/outbound-email-marketing', key: 'outbound-email-marketing', label: 'Outbound Email Marketing', parent: '/email-marketing', kind: 'service' },
   { path: '/inbound-email-marketing', key: 'inbound-email-marketing', label: 'Inbound Email Marketing', parent: '/email-marketing', kind: 'service' },
   { path: '/linkedin-marketing', key: 'linkedin-marketing', label: 'LinkedIn Marketing', parent: DM, kind: 'service' },
-  { path: '/organic-social-media-marketing-services-in-india', key: 'organic-social-media-marketing-services-in-india', label: 'Social Media Marketing – Organic', parent: DM, kind: 'service' },
-  { path: '/social-media-marketing-ads', key: 'social-media-marketing-ads', label: 'Social Media Marketing – Ads', parent: DM, kind: 'service' },
+  { path: '/organic-social-media-marketing-services-in-india', key: 'organic-social-media-marketing-services-in-india', label: 'Social Media Marketing â€“ Organic', parent: DM, kind: 'service' },
+  { path: '/social-media-marketing-ads', key: 'social-media-marketing-ads', label: 'Social Media Marketing â€“ Ads', parent: DM, kind: 'service' },
   { path: '/search-engine-optimization-seo', key: 'search-engine-optimization-seo', label: 'Search Engine Optimization', parent: DM, kind: 'service' },
   { path: '/search-engine-marketing', key: 'search-engine-marketing', label: 'Search Engine Marketing', parent: DM, kind: 'service' },
   { path: '/content-marketing-company-in-chennai', key: 'content-marketing-company-in-chennai', label: 'Content Marketing', parent: DM, kind: 'service' },
   { path: '/webinar-marketing-services', key: 'webinar-marketing-services', label: 'Webinar Marketing Services', parent: DM, kind: 'service' },
   { path: '/video-marketing', key: 'video-marketing', label: 'Video Marketing', parent: DM, kind: 'service' },
   { path: '/graphic-design-services', key: 'graphic-design-services', label: 'Graphic Design', parent: DM, kind: 'service' },
-  { path: '/web-development-services', key: 'web-development-services', label: 'WordPress Web Development', parent: DM, kind: 'service' },
+  { path: '/web-development-services', key: 'web-development-services', label: 'Web Development', parent: DM, kind: 'service' },
 
   { path: '/b2b-email-marketing-services', key: 'b2b-email-marketing-services', label: 'B2B Email Marketing Services', parent: OS, kind: 'service' },
   { path: '/b2c-email-marketing-services', key: 'b2c-email-marketing-services', label: 'B2C Email Marketing Services', parent: OS, kind: 'service' },
@@ -52,7 +52,7 @@ export const ROUTES: Route[] = [
 
   { path: '/blog', key: 'blog', label: 'Blog', kind: 'blog' },
   { path: '/blog/b2b-lead-generation-strategies', key: 'blog/b2b-lead-generation-strategies', label: '5 Proven Strategies to Skyrocket Your B2B Lead Generation', parent: '/blog', kind: 'post' },
-  { path: '/blog/crucial-insights-google-and-yahoos-february-email-updates', key: 'blog/crucial-insights-google-and-yahoos-february-email-updates', label: 'Crucial Insights: Google and Yahoo’s February Email Updates Unveiled', parent: '/blog', kind: 'post' },
+  { path: '/blog/crucial-insights-google-and-yahoos-february-email-updates', key: 'blog/crucial-insights-google-and-yahoos-february-email-updates', label: 'Crucial Insights: Google and Yahooâ€™s February Email Updates Unveiled', parent: '/blog', kind: 'post' },
   { path: '/blog/top-10-webinar-marketing-agencies-in-india', key: 'blog/top-10-webinar-marketing-agencies-in-india', label: 'Top 10 Webinar Marketing Agencies in India', parent: '/blog', kind: 'post' },
   { path: '/blog/10-best-seo-agencies-in-chennai', key: 'blog/10-best-seo-agencies-in-chennai', label: '10 Best SEO Agencies in chennai', parent: '/blog', kind: 'post' },
   { path: '/blog/benefits-of-social-bookmarking-in-seo', key: 'blog/benefits-of-social-bookmarking-in-seo', label: 'How can social bookmarking contribute to better SEO results?', parent: '/blog', kind: 'post' },
@@ -86,7 +86,7 @@ const EXTRA: Record<string, string> = {
   'b2c data provider service': '/b2c-data',
   'webinar marketing service': '/webinar-marketing-services',
   'relationship building service': '/relationship-building-services',
-  'wordpress website development': '/web-development-services',
+  'web development': '/web-development-services',
   'email deliverability consultant': '/email-deliverability-consulting',
 }
 
@@ -101,3 +101,4 @@ export const SERVICE_GROUPS = [
   { label: 'Digital Marketing', path: DM, items: ROUTES.filter((r) => r.kind === 'service' && (r.parent === DM || r.parent === '/email-marketing')) },
   { label: 'Other Services', path: OS, items: ROUTES.filter((r) => r.kind === 'service' && r.parent === OS) },
 ]
+

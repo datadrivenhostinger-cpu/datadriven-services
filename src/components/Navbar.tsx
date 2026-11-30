@@ -34,7 +34,7 @@ const NAV: Item[] = [
       { label: 'Webinar Marketing Services', href: S + 'webinar-marketing-services/' },
       { label: 'Video Marketing', href: S + 'video-marketing/' },
       { label: 'Graphic Design', href: S + 'graphic-design-services/' },
-      { label: 'WordPress Web Development', href: S + 'web-development-services/' },
+      { label: 'Web Development', href: S + 'web-development-services/' },
     ],
   },
   {
