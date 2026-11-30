@@ -243,9 +243,9 @@ export function SectionView({ sec, idx }: { sec: Sec; idx: number }) {
     const rows = gs.some((g) => !!HERO_IMAGES[itemLink(g)] || !!HERO_IMAGES[g.href || ''])
     return (
       <Sect tone={tone}>
-        <div className="mb-8 grid gap-6 lg:mb-10 lg:grid-cols-12">
-          <SectionTitle eyebrow={sec.eyebrow} className="lg:col-span-6">{sec.title}</SectionTitle>
-          {head.length > 0 && <Flow blocks={head} className="lg:col-span-6 lg:pt-8" />}
+        <div className="mb-8 lg:mb-10">
+          <SectionTitle eyebrow={sec.eyebrow} className="max-w-3xl">{sec.title}</SectionTitle>
+          {head.length > 0 && <Flow blocks={head} className="mt-6 max-w-3xl" />}
         </div>
         {rows ? <ItemRows gs={gs} offset={idx} /> : <div className="max-w-5xl"><ItemList gs={gs} /></div>}
         {tail.length > 0 && <div className="mt-14 flex flex-wrap gap-4">{tail.map((b, i) => <BtnBlock key={i} b={b} />)}</div>}
@@ -257,9 +257,9 @@ export function SectionView({ sec, idx }: { sec: Sec; idx: number }) {
   return (
     <Sect tone={tone}>
       {sec.title ? (
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-14">
-          <SectionTitle eyebrow={sec.eyebrow} className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">{sec.title}</SectionTitle>
-          <Reveal className="lg:col-span-7">
+        <div className="max-w-4xl">
+          <SectionTitle eyebrow={sec.eyebrow} className="mb-8">{sec.title}</SectionTitle>
+          <Reveal>
             <Flow blocks={body} />
           </Reveal>
         </div>
