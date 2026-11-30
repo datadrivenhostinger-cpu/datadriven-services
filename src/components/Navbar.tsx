@@ -126,47 +126,50 @@ export default function Navbar() {
 
   return (
     <>
-    <header className="sticky top-0 z-50 bg-white/95 shadow-[0_6px_24px_-12px_rgb(40_110_190/0.3)] backdrop-blur">
-      <Container className="flex h-[68px] items-center justify-between gap-3 lg:gap-4">
-        <a href="/" aria-label="DataDriven – Lead Generation Made Easy!" className="shrink-0">
-          <img src={logo} alt="DataDriven – Lead Generation Made Easy!" className="h-9 w-auto sm:h-10" />
-        </a>
+      <header className="sticky top-0 z-50 bg-white/95 shadow-[0_6px_24px_-12px_rgb(40_110_190/0.3)] backdrop-blur">
+        <Container className="flex h-[68px] items-center justify-between gap-3 lg:gap-4">
+          <a href="/" aria-label="DataDriven – Lead Generation Made Easy!" className="shrink-0">
+            <img src={logo} alt="DataDriven – Lead Generation Made Easy!" className="h-9 w-auto sm:h-10" />
+          </a>
 
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-          {NAV.map((it) => (
-            <div key={it.label} className="group relative">
-              <a href={it.href} className="relative flex min-h-[68px] items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-bold text-ink/80 transition-colors group-hover:text-ember-deep">
-                {it.label}
-                <Chevron />
+          <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
+            {NAV.map((it) => (
+              <div key={it.label} className="group relative">
+                <a href={it.href} className="relative flex min-h-[68px] items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-bold text-ink/80 transition-colors group-hover:text-ember-deep">
+                  {it.label}
+                  <Chevron />
+                </a>
+                <Panel groups={it.groups} />
+              </div>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3">
+            <div className="group relative hidden lg:block">
+              <a href={S + 'contact/#contact-form'} className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
+                Contact Us
               </a>
-              <Panel groups={it.groups} />
+              <Panel groups={CONTACT} align="right" />
             </div>
-          ))}
-        </nav>
+            <button
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-stone lg:hidden"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-expanded={open}
+              onClick={() => setOpen(!open)}
+            >
+              <span className="relative block h-3 w-5">
+                <span className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? 'top-1/2 rotate-45' : 'top-0'}`} />
+                <span className={`absolute left-0 top-1/2 h-0.5 w-5 bg-ink transition-opacity ${open ? 'opacity-0' : ''}`} />
+                <span className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? 'top-1/2 -rotate-45' : 'bottom-0'}`} />
+              </span>
+            </button>
+          </div>
+        </Container>
 
-        <div className="flex items-center gap-3">
-          <a href={S + 'contact/#contact-form'} className="hidden lg:flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
-              Contact Us
-            </a>
-          <button
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-stone lg:hidden"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            <span className="relative block h-3 w-5">
-              <span className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? 'top-1/2 rotate-45' : 'top-0'}`} />
-              <span className={`absolute left-0 top-1/2 h-0.5 w-5 bg-ink transition-opacity ${open ? 'opacity-0' : ''}`} />
-              <span className={`absolute left-0 h-0.5 w-5 bg-ink transition-all ${open ? 'top-1/2 -rotate-45' : 'bottom-0'}`} />
-            </span>
-          </button>
-        </div>
-      </Container>
-
-      {open && (
-        <div onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)} className="max-h-[calc(100dvh-68px)] overflow-y-auto bg-paper lg:hidden">
-          <Container className="py-3">
-            {[...NAV].map((it) => (
+        {open && (
+          <div onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)} className="max-h-[calc(100dvh-68px)] overflow-y-auto bg-paper lg:hidden">
+            <Container className="py-3">
+              {NAV.map((it) => (
               <div key={it.label}>
                 <button
                   className="flex min-h-14 w-full items-center justify-between font-sans text-[16px] font-bold"
@@ -194,13 +197,13 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-            <a href={S + 'contact/#contact-form'} className="flex min-h-14 items-center font-sans text-[16px] font-bold text-ink">
-              Contact Us
-            </a>
-          </Container>
-        </div>
-      )}
-    </header>
+              <a href={S + 'contact/#contact-form'} className="flex min-h-14 items-center font-sans text-[16px] font-bold text-ink">
+                Contact Us
+              </a>
+            </Container>
+          </div>
+        )}
+      </header>
     </>
   )
 }
