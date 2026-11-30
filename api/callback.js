@@ -1,94 +1,65 @@
 /**
- * /api/callback.js  — Step 2: Exchange GitHub code for access token
+ * /api/callback.js — Step 2: Exchange GitHub OAuth code for access token
  *
- * GitHub redirects here after user approves the OAuth app.
- * We exchange the code for an access token and pass it back to Decap CMS
- * via a postMessage (the standard Decap CMS implicit flow handshake).
+ * GitHub redirects here after user authorizes. We exchange the code for a token
+ * and postMessage it back to the Decap CMS opener window.
  */
 
 export default async function handler(req, res) {
-  const { GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET } = process.env
-
-  if (!GITHUB_CLIENT_ID || !GITHUB_CLIENT_SECRET) {
-    return res.status(500).send('Missing GitHub OAuth environment variables.')
-  }
-
-  const { code, state } = req.query
+  const { code } = req.query;
 
   if (!code) {
-    return res.status(400).send('Missing OAuth code from GitHub.')
+    return res.status(400).send('Missing code parameter');
+  }
+
+  const clientId = process.env.GITHUB_CLIENT_ID || 'Ov23lieIr8Pb2vs01r0r';
+  const clientSecret = process.env.GITHUB_CLIENT_SECRET;
+
+  if (!clientSecret) {
+    return res.status(500).send('GITHUB_CLIENT_SECRET not configured in Vercel env vars.');
   }
 
   try {
-    // Exchange code for access token
-    const tokenRes = await fetch('https://github.com/login/oauth/access_token', {
+    const response = await fetch('https://github.com/login/oauth/access_token', {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
+        'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        client_id: GITHUB_CLIENT_ID,
-        client_secret: GITHUB_CLIENT_SECRET,
+        client_id: clientId,
+        client_secret: clientSecret,
         code,
-        state,
       }),
-    })
+    });
 
-    const data = await tokenRes.json()
+    const data = await response.json();
 
     if (data.error || !data.access_token) {
-      const msg = data.error_description || data.error || 'Unknown error'
-      return res.status(401).send(`GitHub OAuth error: ${msg}`)
+      const errMsg = JSON.stringify({ error: data.error || 'No token received' });
+      return res.send(`<!DOCTYPE html><html><body><script>
+        (function() {
+          window.opener && window.opener.postMessage('authorization:github:error:${errMsg}', '*');
+          window.close();
+        })();
+      <\/script></body></html>`);
     }
 
-    // Build the postMessage payload Decap CMS expects
-    const content = JSON.stringify({ token: data.access_token, provider: 'github' })
-    const html = buildCallbackHtml(content)
+    // Send token back to CMS via postMessage (Netlify CMS OAuth proxy format)
+    const tokenPayload = JSON.stringify({ token: data.access_token, provider: 'github' });
 
-    res.setHeader('Content-Type', 'text/html')
-    return res.send(html)
+    res.setHeader('Content-Type', 'text/html');
+    res.send(`<!DOCTYPE html><html><body><script>
+      (function() {
+        var payload = ${JSON.stringify('authorization:github:success:' + tokenPayload)};
+        function receiveMessage(e) {
+          window.opener.postMessage(payload, e.origin);
+        }
+        window.addEventListener('message', receiveMessage, false);
+        window.opener.postMessage('authorizing:github', '*');
+      })();
+    <\/script></body></html>`);
   } catch (err) {
-    console.error('OAuth callback error:', err)
-    return res.status(500).send('Internal server error during OAuth exchange.')
+    res.status(500).send('OAuth exchange failed: ' + err.message);
   }
-}
-
-/**
- * Returns an HTML page that postMessages the token back to the CMS opener window.
- * Decap CMS opens this page in a popup, waits for the postMessage, then closes it.
- */
-function buildCallbackHtml(content) {
-  // Safely embed JSON inside JS using base64 to avoid any escaping issues
-  const encoded = Buffer.from(content).toString('base64')
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>Authenticating – DataDriven CMS</title>
-  <style>
-    body {
-      font-family: system-ui, sans-serif;
-      display: flex; align-items: center; justify-content: center;
-      min-height: 100vh; margin: 0; background: #f4f9ff; color: #091b65;
-    }
-  </style>
-</head>
-<body>
-  <p>Signing you in&hellip; this window will close automatically.</p>
-  <script>
-    (function () {
-      var content = atob('${encoded}');
-      var message = 'authorization:github:success:' + content;
-
-      function receiveMessage(e) {
-        window.opener.postMessage(message, e.origin);
-      }
-      window.addEventListener('message', receiveMessage, false);
-      // Tell CMS the auth flow has started
-      window.opener.postMessage('authorizing:github', '*');
-    })();
-  <\/script>
-</body>
-</html>`
 }

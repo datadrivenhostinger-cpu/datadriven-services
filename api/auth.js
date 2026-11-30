@@ -1,32 +1,18 @@
 /**
- * /api/auth.js  — Step 1: Redirect user to GitHub OAuth consent screen
- *
- * Vercel serverless function acting as the OAuth entry point for Decap CMS.
- * Decap CMS calls GET /api/auth?site_id=...&scope=...
+ * /api/auth.js — Step 1: Redirect user to GitHub OAuth consent screen
  */
-
 export default function handler(req, res) {
-  const { GITHUB_CLIENT_ID } = process.env
+  const clientId = process.env.GITHUB_CLIENT_ID || 'Ov23lieIr8Pb2vs01r0r';
+  const state = Math.random().toString(36).slice(2);
 
-  if (!GITHUB_CLIENT_ID) {
-    return res.status(500).send('Missing GITHUB_CLIENT_ID environment variable.')
-  }
-
-  // The scope Decap CMS needs to read/write repo content
-  const scope = 'repo,user'
-
-  // Random state to prevent CSRF
-  const state = Math.random().toString(36).slice(2)
-
-  // Store state in a short-lived cookie so /api/callback can verify it
-  res.setHeader('Set-Cookie', `oauth_state=${state}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`)
+  res.setHeader('Set-Cookie', `oauth_state=${state}; Path=/; HttpOnly; SameSite=Lax; Max-Age=600`);
 
   const params = new URLSearchParams({
-    client_id: GITHUB_CLIENT_ID,
-    redirect_uri: `https://datadriven.services.vercel.app/api/callback`,
-    scope,
+    client_id: clientId,
+    redirect_uri: 'https://datadriven.services.vercel.app/api/callback',
+    scope: 'repo',
     state,
-  })
+  });
 
-  res.redirect(`https://github.com/login/oauth/authorize?${params}`)
+  res.redirect(`https://github.com/login/oauth/authorize?${params}`);
 }

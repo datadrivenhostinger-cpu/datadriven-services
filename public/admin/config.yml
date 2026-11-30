@@ -2,8 +2,8 @@ backend:
   name: github
   repo: datadrivenhostinger-cpu/datadriven-services
   branch: main
-  auth_type: implicit
-  app_id: Ov23lieIr8Pb2vs01r0r
+  base_url: https://datadriven.services.vercel.app
+  auth_endpoint: api/auth
 
 media_folder: "public/uploads"
 public_folder: "/uploads"
