@@ -1,4 +1,4 @@
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { img as imgUrl, resolve, type Block, type Page } from '../content/site'
 import { linkFor } from '../content/routes'
 import { Button, Container, Eyebrow, Reveal } from './ui'
@@ -100,6 +100,8 @@ function BtnBlock({ b }: { b: Block }) {
 }
 
 export function Flow({ blocks, className = '' }: { blocks: Block[]; className?: string }) {
+  const { pathname } = useLocation()
+  const heroImg = HERO_IMAGES[pathname.replace(/\/+$/, '')]
   return (
     <div className={`space-y-6 ${className}`}>
       {blocks.map((b, i) => {
@@ -110,7 +112,15 @@ export function Flow({ blocks, className = '' }: { blocks: Block[]; className?: 
           case 'h4': return <h4 key={i} className="pt-3 font-display text-[1.2rem] font-semibold tracking-[-0.01em]">{b.x}</h4>
           case 'h5': return <h5 key={i} className="pt-2 font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-ember-deep">{b.x}</h5>
           case 'h2': return <h3 key={i} className="pt-4 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">{b.x}</h3>
-          case 'img': return <Photo key={i} src={imgUrl(b.src)} alt={b.alt || ''} shape="wide" className="!shadow-card" />
+          case 'img': {
+            const src = heroImg || imgUrl(b.src)
+            if (!src) return null
+            return (
+              <div key={i} className="my-4 overflow-hidden rounded-2xl shadow-card max-w-lg">
+                <img src={src} alt={b.alt || ''} loading="lazy" className="aspect-[4/3] w-full object-cover" />
+              </div>
+            )
+          }
           case 'btn': return <div key={i} className="pt-2"><BtnBlock b={b} /></div>
           default: return null
         }
