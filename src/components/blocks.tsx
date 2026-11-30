@@ -267,14 +267,14 @@ export function SectionView({ sec, idx }: { sec: Sec; idx: number }) {
   return (
     <Sect tone={tone}>
       {sec.title ? (
-        <div className="max-w-4xl">
-          <SectionTitle eyebrow={sec.eyebrow} className="mb-8">{sec.title}</SectionTitle>
+        <>
+          <SectionTitle eyebrow={sec.eyebrow} className="mb-8 max-w-3xl">{sec.title}</SectionTitle>
           <Reveal>
             <Flow blocks={body} />
           </Reveal>
-        </div>
+        </>
       ) : (
-        <Reveal><Flow blocks={body} className="max-w-4xl" /></Reveal>
+        <Reveal><Flow blocks={body} /></Reveal>
       )}
     </Sect>
   )
@@ -354,7 +354,7 @@ export function LongForm({ intro, sections }: { intro: Block[]; sections: Sec[] 
       {intro.length > 0 && (
         <Sect tone="bg-white" className="!py-12 lg:!py-16">
           <Reveal>
-            <div className="gap-14 space-y-6 lg:columns-2 [&>p]:break-inside-avoid">
+            <div className="space-y-6 max-w-4xl">
               {intro.filter((b) => b.t === 'p').map((b, i) => <Rich key={i} text={b.x || ''} />)}
             </div>
           </Reveal>
@@ -446,7 +446,7 @@ export function IntroProse({ blocks }: { blocks: Block[] }) {
   if (!blocks.length) return null
   return (
     <Sect tone="bg-white" className="!py-10 lg:!py-14">
-      <Flow blocks={blocks} className="max-w-4xl" />
+      <Flow blocks={blocks} />
     </Sect>
   )
 }
