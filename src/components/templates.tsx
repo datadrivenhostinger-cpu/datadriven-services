@@ -667,7 +667,7 @@ export function ContactPage() {
                 <p className="mt-2 text-[16px] text-ink/75">10 AM - 07 PM , Monday - Friday</p>
               </div>
               <div className="flex flex-col items-start gap-1 text-[16px]">
-                <a href="mailto:karthik@datadriven-services.com" className="py-1 font-semibold transition-colors hover:text-ember-deep">Email Us</a>
+                <a href="mailto:karthiks@datadriven-services.co.in?cc=karthiks@datadriven-services.com" className="py-1 font-semibold transition-colors hover:text-ember-deep">Email Us</a>
                 <a href="tel:+919500087415" className="py-1 font-semibold transition-colors hover:text-ember-deep">Call Us</a>
               </div>
               <Button href="/book-a-meeting" variant="dark">Book a Meeting</Button>
