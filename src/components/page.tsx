@@ -107,16 +107,17 @@ export function Photo({ src, alt = '', shape = 'soft', className = '', priority 
 }
 
 export function PageHero({
-  path, eyebrow, title, lead, image, imageAlt, shape = 'soft', children, dark = false,
+  path, eyebrow, title, lead, image, imageAlt, shape = 'soft', children, dark = false, visual,
 }: {
-  path: string; eyebrow?: string; title: string; lead?: ReactNode; image?: string; imageAlt?: string; shape?: Shape; children?: ReactNode; dark?: boolean
+  path: string; eyebrow?: string; title: string; lead?: ReactNode; image?: string; imageAlt?: string; shape?: Shape; children?: ReactNode; dark?: boolean; visual?: ReactNode
 }) {
+  const hasRight = !!image || !!visual
   return (
     <section className={`overflow-hidden ${dark ? 'bg-ink text-paper' : 'hero-glow text-ink'}`}>
       <Container className="pb-10 pt-6 lg:pb-14 lg:pt-8">
         <Breadcrumbs path={path} dark={dark} />
-        <div className={`grid items-start gap-8 lg:gap-12 ${image ? 'lg:min-h-[380px] lg:grid-cols-12' : ''}`}>
-          <div className={image ? 'lg:col-span-7' : 'max-w-5xl'}>
+        <div className={`grid items-start gap-8 lg:gap-12 ${hasRight ? 'lg:min-h-[380px] lg:grid-cols-12' : ''}`}>
+          <div className={hasRight ? 'lg:col-span-7' : 'max-w-5xl'}>
             {eyebrow && <div className="hero-in"><Eyebrow dark={dark}>{eyebrow}</Eyebrow></div>}
             <h1 className="hero-in font-display text-[clamp(1.62rem,4.6vw,3.1rem)] font-bold leading-[1.05] tracking-[-0.035em] [text-wrap:balance]" style={{ ['--d' as string]: '80ms' }}>
               {title}
@@ -127,9 +128,13 @@ export function PageHero({
               </p>
             )}
             {children && <div className="hero-in mt-9 flex flex-wrap items-center gap-4" style={{ ['--d' as string]: '320ms' }}>{children}</div>}
-
           </div>
-          {image && (
+          {visual && (
+            <div className="img-reveal lg:col-span-5" style={{ ['--d' as string]: '160ms' }}>
+              {visual}
+            </div>
+          )}
+          {image && !visual && (
             <div className="img-reveal lg:col-span-5" style={{ ['--d' as string]: '160ms' }}>
               <Photo src={image} alt={imageAlt} shape="soft" priority />
             </div>

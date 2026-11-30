@@ -9,6 +9,7 @@ import { Clients } from './sections-a'
 import sivasakthi from '../assets/sivasakthi.jpg'
 import { getSeo } from '../content/seo'
 import { HERO_IMAGES } from '../content/heroImages'
+import DigitalMarketingAnim from './DigitalMarketingAnim'
 
 function useRoute(): Route {
   const { pathname } = useLocation()
@@ -41,7 +42,16 @@ export function ServicePage() {
   const chips = r.kind === 'overview' ? [] : siblings.map((x) => ({ label: x.label, path: x.path }))
   return (
     <>
-      <PageHero path={r.path} eyebrow={p.eyebrow} title={p.title} lead={p.lead} image={HERO_IMAGES[r.path] || fallbackImg(n)} imageAlt={p.imageAlt || p.title} shape={shapeFor(n)}>
+      <PageHero
+        path={r.path}
+        eyebrow={p.eyebrow}
+        title={p.title}
+        lead={p.lead}
+        image={r.path === '/digital-marketing' ? undefined : (HERO_IMAGES[r.path] || fallbackImg(n))}
+        imageAlt={p.imageAlt || p.title}
+        shape={shapeFor(n)}
+        visual={r.path === '/digital-marketing' ? <DigitalMarketingAnim /> : undefined}
+      >
         {heroActions}
       </PageHero>
       {r.path === '/linkedin-marketing' ? (
