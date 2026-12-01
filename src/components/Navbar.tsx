@@ -63,10 +63,7 @@ const NAV: Item[] = [
     groups: [
       { label: 'Blog', href: S + 'blog/' },
       { label: 'Case Studies', href: S + 'case-studies/' },
-      {
-        label: 'Portfolio',
-        href: S + 'portfolio/',
-        children: [
+      { label: 'Portfolio', href: S + 'portfolio/', children: [
           { label: 'Websites', href: S + 'portfolio/websites' },
           { label: 'Digital Vcards', href: S + 'portfolio/digital-vcards' },
         ],
@@ -75,22 +72,16 @@ const NAV: Item[] = [
   },
 ]
 
-const CONTACT: Group[] = [
-  { label: 'Submit the form', href: S + 'contact/#contact-form' },
-  { label: 'Call Us', href: 'tel:+919500087415' },
-  { label: 'BOOK A MEETING', href: '/book-a-meeting' },
-]
-
 const Chevron = ({ open = false }: { open?: boolean }) => (
   <svg viewBox="0 0 12 12" className={`h-3 w-3 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
     <path d="m2.500 4.500 3.500 3.500 3.500-3.500" />
   </svg>
 )
 
-function Panel({ groups, align = 'left' }: { groups: Group[]; align?: 'left' | 'right' }) {
+function Panel({ groups }: { groups: Group[] }) {
   return (
     <div
-      className={`invisible absolute top-full z-50 w-72 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 ${align === 'right' ? 'right-0' : 'left-0'}`}
+      className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
     >
       <ul className="rounded-2xl bg-white p-2 shadow-lift">
         {groups.map((g) => (
@@ -145,12 +136,9 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="group relative hidden lg:block">
-              <a href={S + 'contact/#contact-form'} className="flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
-                Contact Us
-              </a>
-              <Panel groups={CONTACT} align="right" />
-            </div>
+            <a href="/contact" className="hidden lg:inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-xl bg-navy px-5 text-[14px] font-bold text-white shadow-[0_8px_20px_-10px_rgb(9_27_101/0.7)] transition-colors hover:bg-ember-deep hover:text-white">
+              Contact Us
+            </a>
             <button
               className="flex h-11 w-11 items-center justify-center rounded-full bg-stone lg:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
@@ -197,7 +185,7 @@ export default function Navbar() {
                 )}
               </div>
             ))}
-              <a href={S + 'contact/#contact-form'} className="flex min-h-14 items-center font-sans text-[16px] font-bold text-ink">
+              <a href="/contact" className="flex min-h-14 items-center font-sans text-[16px] font-bold text-ink">
                 Contact Us
               </a>
             </Container>
