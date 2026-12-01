@@ -116,7 +116,7 @@ export function Flow({ blocks, className = '' }: { blocks: Block[]; className?: 
             const src = heroImg || imgUrl(b.src)
             if (!src) return null
             return (
-              <div key={i} className="my-4 overflow-hidden rounded-2xl shadow-card max-w-lg">
+              <div key={i} className="mx-auto my-6 max-w-lg overflow-hidden rounded-2xl shadow-card">
                 <img src={src} alt={b.alt || ''} loading="lazy" className="aspect-[4/3] w-full object-cover" />
               </div>
             )
@@ -178,7 +178,7 @@ export function ItemRows({ gs, offset }: { gs: Group[]; offset: number }) {
               <div className={`lg:col-span-7 ${i % 2 ? 'lg:order-1' : ''}`}>
                 <div className="mb-4 font-mono text-[12px] tracking-[0.2em] text-ember-deep">{String(i + 1).padStart(2, '0')}</div>
                 <h3 className="font-display text-[clamp(1.18rem,2.8vw,1.84rem)] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">{g.title}</h3>
-                <Flow blocks={g.body} className="mt-5 max-w-2xl" />
+                <Flow blocks={g.body} className="mt-5" />
                 {to && <div className="mt-6"><TextLink to={to}>Read More</TextLink></div>}
               </div>
             </div>
@@ -199,7 +199,7 @@ function ItemList({ gs }: { gs: Group[] }) {
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ember/15 font-mono text-[13px] font-medium text-ember-deep sm:h-14 sm:w-14">{String(i + 1).padStart(2, '0')}</div>
             <div>
               <h3 className="font-display text-[clamp(1.05rem,2.2vw,1.37rem)] font-semibold leading-[1.15] tracking-[-0.02em]">{g.title}</h3>
-              <Flow blocks={g.body} className="mt-3 max-w-2xl" />
+              <Flow blocks={g.body} className="mt-3" />
               {to && <div className="mt-4"><TextLink to={to}>Read More</TextLink></div>}
             </div>
           </li>
@@ -226,8 +226,8 @@ function Steps({ sec }: { sec: Sec }) {
   }
   return (
     <Sect tone="bg-stone">
-      <SectionTitle eyebrow={sec.eyebrow} className="max-w-3xl">{sec.title}</SectionTitle>
-      {head.length > 0 && <Flow blocks={head} className="mt-6 max-w-2xl" />}
+      <SectionTitle eyebrow={sec.eyebrow}>{sec.title}</SectionTitle>
+      {head.length > 0 && <Flow blocks={head} className="mt-6" />}
       <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:mt-10 lg:grid-cols-4">
         {steps.map((s, i) => (
           <Reveal key={s.n} delay={i * 80}>
@@ -254,10 +254,10 @@ export function SectionView({ sec, idx }: { sec: Sec; idx: number }) {
     return (
       <Sect tone={tone}>
         <div className="mb-8 lg:mb-10">
-          <SectionTitle eyebrow={sec.eyebrow} className="max-w-3xl">{sec.title}</SectionTitle>
-          {head.length > 0 && <Flow blocks={head} className="mt-6 max-w-3xl" />}
+          <SectionTitle eyebrow={sec.eyebrow}>{sec.title}</SectionTitle>
+          {head.length > 0 && <Flow blocks={head} className="mt-6" />}
         </div>
-        {rows ? <ItemRows gs={gs} offset={idx} /> : <div className="max-w-5xl"><ItemList gs={gs} /></div>}
+        {rows ? <ItemRows gs={gs} offset={idx} /> : <ItemList gs={gs} />}
         {tail.length > 0 && <div className="mt-14 flex flex-wrap gap-4">{tail.map((b, i) => <BtnBlock key={i} b={b} />)}</div>}
       </Sect>
     )
@@ -268,7 +268,7 @@ export function SectionView({ sec, idx }: { sec: Sec; idx: number }) {
     <Sect tone={tone}>
       {sec.title ? (
         <>
-          <SectionTitle eyebrow={sec.eyebrow} className="mb-8 max-w-3xl">{sec.title}</SectionTitle>
+          <SectionTitle eyebrow={sec.eyebrow} className="mb-8">{sec.title}</SectionTitle>
           <Reveal>
             <Flow blocks={body} />
           </Reveal>
@@ -298,7 +298,7 @@ function LongSection({ sec, idx }: { sec: Sec; idx: number }) {
             <div className="grid items-center gap-8 pastel-band rounded-[2rem] p-8 text-ink shadow-card sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
               <div className="lg:col-span-8">
                 <h2 className="font-display text-[clamp(1.25rem,3vw,1.92rem)] font-bold leading-[1.08] tracking-[-0.03em] [text-wrap:balance]">{sec.title}</h2>
-                {plain.map((b, i) => <p key={i} className="mt-4 max-w-3xl text-[15.5px] leading-[1.8] text-ink/75">{b.x}</p>)}
+                {plain.map((b, i) => <p key={i} className="mt-4 text-[15.5px] leading-[1.8] text-ink/75">{b.x}</p>)}
               </div>
               <div className="lg:col-span-4 lg:justify-self-end"><BtnBlock b={btn} /></div>
             </div>
@@ -310,8 +310,8 @@ function LongSection({ sec, idx }: { sec: Sec; idx: number }) {
 
   return (
     <Sect tone={tone}>
-      <SectionTitle eyebrow={sec.eyebrow} className="max-w-3xl">{sec.title}</SectionTitle>
-      {plain.length > 0 && <Flow blocks={plain} className="mt-6 max-w-3xl" />}
+      <SectionTitle eyebrow={sec.eyebrow}>{sec.title}</SectionTitle>
+      {plain.length > 0 && <Flow blocks={plain} className="mt-6" />}
       {cards.length > 0 && (
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {cards.map((b, i) => {
@@ -340,7 +340,7 @@ function LongSection({ sec, idx }: { sec: Sec; idx: number }) {
                   </li>
                 ))}
               </ul>
-            ) : b.t === 'p' ? <p key={i} className="mt-4 max-w-3xl text-[15px] leading-[1.8] text-ink/75">{b.x}</p> : null,
+            ) : b.t === 'p' ? <p key={i} className="mt-4 text-[15px] leading-[1.8] text-ink/75">{b.x}</p> : null,
           )}
         </div>
       )}
@@ -354,7 +354,7 @@ export function LongForm({ intro, sections }: { intro: Block[]; sections: Sec[] 
       {intro.length > 0 && (
         <Sect tone="bg-white" className="!py-12 lg:!py-16">
           <Reveal>
-            <div className="space-y-6 max-w-4xl">
+            <div className="space-y-6">
               {intro.filter((b) => b.t === 'p').map((b, i) => <Rich key={i} text={b.x || ''} />)}
             </div>
           </Reveal>

@@ -301,7 +301,7 @@ export function CaseListPage() {
       </Sect>
       {items.length > 0 && (
         <Sect tone="bg-stone">
-          <SectionTitle eyebrow="Testimonials" className="mb-12 max-w-3xl">What our clients say About Us</SectionTitle>
+          <SectionTitle eyebrow="Testimonials" className="mb-12">What our clients say About Us</SectionTitle>
           <Testimonials items={items} />
         </Sect>
       )}
@@ -728,12 +728,14 @@ export function PolicyPage() {
       <PageHero path={r.path} eyebrow="Legal" title={title} />
       <Sect tone="bg-white" className="!pt-4">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
-            <ul className="sticky top-28 space-y-1">
-              {named.map((s) => <li key={s.h}><a href={`#${slug(s.h!)}`} className="block py-1.5 text-[14px] text-ink/70 transition hover:text-ember-deep">{s.h}</a></li>)}
-            </ul>
-          </nav>
-          <article className="max-w-[46rem] space-y-10 lg:col-span-8">
+          {named.length > 0 && (
+            <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
+              <ul className="sticky top-28 space-y-1">
+                {named.map((s) => <li key={s.h}><a href={`#${slug(s.h!)}`} className="block py-1.5 text-[14px] text-ink/70 transition hover:text-ember-deep">{s.h}</a></li>)}
+              </ul>
+            </nav>
+          )}
+          <article className={`space-y-10 ${named.length ? 'lg:col-span-9' : 'lg:col-span-12'}`}>
             {secs.map((s, i) => (
               <div key={i}>
                 {s.h && <h2 id={slug(s.h)} className="mb-4 scroll-mt-28 font-display text-[clamp(1.11rem,2.4vw,1.48rem)] font-bold tracking-[-0.025em]">{s.h}</h2>}
