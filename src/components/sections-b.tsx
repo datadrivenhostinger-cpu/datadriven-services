@@ -7,7 +7,7 @@ const SERVICES = [
   { t: 'Digital Marketing', d: 'Digital marketing helps businesses promote their products or services online to reach target audiences.', i: 'marketing', h: SITE + 'digital-marketing/' },
   { t: 'Email Deliverability Services', d: 'Email deliverability services ensure high delivery rates for emails, optimizing inbox placement and avoiding spam filters.', i: 'email', h: SITE + 'email-deliverability-consulting/' },
   { t: 'Relationship Building Services', d: 'Relationship-building services aim to strengthen connections between your businesses and customers or partners.', i: 'relation', h: SITE + 'relationship-building-services/' },
-  { t: 'WordPress Web Development', d: 'Web development involves the creation and maintenance of websites, including design, functionality, and content management.', i: 'wp', h: SITE + 'web-development-services/' },
+  { t: 'Web Development', d: 'Web development involves the creation and maintenance of websites, including custom design, functionality, and performance.', i: 'wp', h: SITE + 'web-development-services/' },
   { t: 'Virtual Assistant Services', d: 'Virtual assistant services provide administrative support remotely, saving time and increasing efficiency.', i: 'va', h: SITE + 'virtual-assistant-services/' },
 ]
 

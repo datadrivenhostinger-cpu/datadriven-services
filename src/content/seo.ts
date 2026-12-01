@@ -90,7 +90,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   },
   '/web-development-services': {
     title: 'Web Development Services in Chennai',
-    desc: "Get a fast, SEO-optimised WordPress website built by DataDriven's developers. Custom design, mobile-first development, and ongoing support for businesses in India.",
+    desc: "Get a fast, SEO-optimised custom website built by DataDriven's developers. Responsive design, modern web development, and ongoing support for businesses in India.",
   },
 
   // â”€â”€â”€ DATA SERVICES â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€

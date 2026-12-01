@@ -25,7 +25,6 @@ import strategy       from '../assets/pages/2025_01_strategy-768x583.webp'
 import b2c            from '../assets/pages/2023_05_B2C-Company.webp'
 import b2b            from '../assets/pages/2023_05_B2B.webp'
 import expert         from '../assets/pages/2025_01_expert-1024x462.webp'
-import kimService     from '../assets/pages/2024_11_KIM-Service-promotion.webp'
 import brand          from '../assets/pages/2023_05_brand.webp'
 import weCraft        from '../assets/pages/2023_05_We-craft-experience-for-business-to-help-reach-our-customer.-3.webp'
 import craft          from '../assets/pages/2023_05_Craft.webp'
@@ -35,6 +34,8 @@ import increase       from '../assets/pages/2024_11_INcrease-1024x486.webp'
 import kimB2b         from '../assets/pages/2024_11_KIM-3D-1.webp'
 import ddService      from '../assets/pages/2024_11_DD-Service.webp'
 import webinarEva     from '../assets/pages/2024_01_Eva-New-version-B2B-webinar.-1920----1080-px-2-1024x345.png'
+import b2bEmail       from '../assets/pages/b2b-email-marketing.jpg'
+import b2cEmail       from '../assets/pages/b2c-email-marketing.jpg'
 
 export const HERO_IMAGES: Record<string, string> = {
   // ── Digital Marketing ──────────────────────────────────────────────────
@@ -60,8 +61,8 @@ export const HERO_IMAGES: Record<string, string> = {
 
   // ── Other Services ─────────────────────────────────────────────────────
   '/other-services':                                         ddService,
-  '/b2b-email-marketing-services':                           kimService,
-  '/b2c-email-marketing-services':                           personalised,
+  '/b2b-email-marketing-services':                           b2bEmail,
+  '/b2c-email-marketing-services':                           b2cEmail,
   '/email-deliverability-consulting':                        analytics,
   '/virtual-assistant-services':                             weCraft,
   '/relationship-building-services':                         craft,

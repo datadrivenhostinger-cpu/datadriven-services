@@ -301,7 +301,7 @@ export default function HeroMotion({ path }: { path: string }) {
     // ── Web Development: browser + mobile + speed ─────────────────────────
     case 'web':
       return (
-        <Card label="WordPress website development with speed and SEO">
+        <Card label="Custom website development with speed and SEO">
           {/* Browser window */}
           <g className="mg-float">
             <rect x="28" y="18" width="260" height="140" rx="14" fill="#fff" stroke={B} strokeWidth="2" />

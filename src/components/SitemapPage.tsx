@@ -61,7 +61,7 @@ const SECTIONS: SitemapGroup[] = [
           { label: "Webinar Marketing Services", path: "/webinar-marketing-services" },
           { label: "Video Marketing", path: "/video-marketing" },
           { label: "Graphic Design", path: "/graphic-design-services" },
-          { label: "WordPress Web Development", path: "/web-development-services" },
+          { label: "Web Development", path: "/web-development-services" },
         ],
       },
     ],
