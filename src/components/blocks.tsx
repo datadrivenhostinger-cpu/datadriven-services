@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { img as imgUrl, resolve, type Block, type Page } from '../content/site'
+import { hasLocal, img as imgUrl, resolve, type Block, type Page } from '../content/site'
 import { linkFor } from '../content/routes'
 import { Button, Container, Eyebrow, Reveal } from './ui'
 import { CheckList, FALLBACKS, Photo, Rich, Sect, SectionTitle, TextLink, type Shape } from './page'
@@ -113,7 +113,7 @@ export function Flow({ blocks, className = '' }: { blocks: Block[]; className?: 
           case 'h5': return <h5 key={i} className="pt-2 font-mono text-[12px] font-medium uppercase tracking-[0.2em] text-ember-deep">{b.x}</h5>
           case 'h2': return <h3 key={i} className="pt-4 font-display text-[1.6rem] font-semibold tracking-[-0.02em]">{b.x}</h3>
           case 'img': {
-            const src = heroImg || imgUrl(b.src)
+            const src = hasLocal(b.src) ? imgUrl(b.src) : (heroImg || imgUrl(b.src))
             if (!src) return null
             return (
               <div key={i} className="mx-auto my-6 max-w-lg overflow-hidden rounded-2xl shadow-card">
