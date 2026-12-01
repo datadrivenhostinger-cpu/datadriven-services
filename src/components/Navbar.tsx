@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router'
 import logo from '../assets/DD-LOGO-Brand-New.svg'
 import { Container } from './ui'
 
@@ -78,10 +79,12 @@ const Chevron = ({ open = false }: { open?: boolean }) => (
   </svg>
 )
 
-function Panel({ groups }: { groups: Group[] }) {
+function Panel({ groups, show }: { groups: Group[]; show: boolean }) {
   return (
     <div
-      className="invisible absolute left-0 top-full z-50 w-72 translate-y-2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100"
+      className={`absolute left-0 top-full z-50 w-72 pt-3 transition-all duration-200 ${
+        show ? 'visible translate-y-0 opacity-100 pointer-events-auto' : 'invisible translate-y-2 opacity-0 pointer-events-none'
+      }`}
     >
       <ul className="rounded-2xl bg-white p-2 shadow-lift">
         {groups.map((g) => (
@@ -112,8 +115,15 @@ function Panel({ groups }: { groups: Group[] }) {
 }
 
 export default function Navbar() {
+  const { pathname } = useLocation()
   const [open, setOpen] = useState(false)
   const [exp, setExp] = useState<string | null>(null)
+  const [active, setActive] = useState<string | null>(null)
+
+  useEffect(() => {
+    setActive(null)
+    setOpen(false)
+  }, [pathname])
 
   return (
     <>
@@ -124,15 +134,36 @@ export default function Navbar() {
           </a>
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Primary">
-            {NAV.map((it) => (
-              <div key={it.label} className="group relative">
-                <a href={it.href} className="relative flex min-h-[68px] items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-bold text-ink/80 transition-colors group-hover:text-ember-deep">
-                  {it.label}
-                  <Chevron />
-                </a>
-                <Panel groups={it.groups} />
-              </div>
-            ))}
+            {NAV.map((it) => {
+              const isOpen = active === it.label
+              return (
+                <div
+                  key={it.label}
+                  className="relative"
+                  onMouseLeave={() => setActive((cur) => (cur === it.label ? null : cur))}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setActive(null)
+                  }}
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest('a')) {
+                      setActive(null)
+                      ;(document.activeElement as HTMLElement | null)?.blur()
+                    }
+                  }}
+                >
+                  <a
+                    href={it.href}
+                    onMouseEnter={() => setActive(it.label)}
+                    onFocus={() => setActive(it.label)}
+                    className={`relative flex min-h-[68px] items-center gap-1.5 whitespace-nowrap px-2 font-sans text-[13.5px] xl:px-3 xl:text-[14px] font-bold transition-colors ${isOpen ? 'text-ember-deep' : 'text-ink/80 hover:text-ember-deep'}`}
+                  >
+                    {it.label}
+                    <Chevron open={isOpen} />
+                  </a>
+                  <Panel groups={it.groups} show={isOpen} />
+                </div>
+              )
+            })}
           </nav>
 
           <div className="flex items-center gap-3">
